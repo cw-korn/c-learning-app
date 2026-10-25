@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "1055550238892",
+    "project_id": "senior-project-bec33",
+    "storage_bucket": "senior-project-bec33.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1055550238892:android:18981dbb28837468456f09",
+        "android_client_info": {
+          "package_name": "com.example.clearningapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1055550238892-p08b7belee40q4bl5lm4ejeu1ljqijf0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC-1lp_e3X2lWOIKL-RvOScTxw-CUdnWwY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1055550238892-p08b7belee40q4bl5lm4ejeu1ljqijf0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
