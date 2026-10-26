@@ -33,6 +33,11 @@ class AuthService {
         return result.user;
       } on FirebaseAuthException catch (e) {
         if (e.code == 'popup-closed-by-user' || e.code == 'cancelled-popup-request') return null;
+        if (e.code == 'popup-blocked') {
+          // Fall back to a full-page redirect; the app reloads signed in.
+          await _auth.signInWithRedirect(GoogleAuthProvider());
+          return null;
+        }
         throw SignInException(e.message ?? e.code);
       }
     }

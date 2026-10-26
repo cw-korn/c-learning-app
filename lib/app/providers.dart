@@ -95,9 +95,14 @@ final newAchievementsProvider = Provider<Set<String>>((ref) {
   return ref.watch(unlockedAchievementsProvider).difference(seen);
 });
 
-/// Updates the daily streak once per signed-in session.
+/// Creates the profile if needed and updates the daily streak, once per
+/// signed-in session. Covers sign-ins that skip the sign-in screen, such as
+/// a web redirect or a session restored from an earlier visit.
 final streakTouchProvider = FutureProvider<void>((ref) async {
-  await ref.watch(userRepoProvider)?.touchStreak();
+  final repo = ref.watch(userRepoProvider);
+  final user = ref.read(authStateProvider).value;
+  if (repo == null || user == null) return;
+  await repo.onSignIn(email: user.email, displayName: user.displayName, photoUrl: user.photoURL);
 });
 
 /// Light, dark or follow the system; remembered on this device.

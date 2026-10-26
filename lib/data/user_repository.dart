@@ -101,13 +101,6 @@ class UserRepository {
     await _userDoc.update({'photoUrl': ?photoUrl, ..._streakUpdate(snap.data()!, now)});
   }
 
-  /// Bumps the daily streak when the app is opened.
-  Future<void> touchStreak() async {
-    final snap = await _userDoc.get();
-    if (!snap.exists) return;
-    await _userDoc.update(_streakUpdate(snap.data()!, DateTime.now()));
-  }
-
   Future<void> setUsername(String username) => _userDoc.update({'username': username.trim()});
 
   /// Records a finished exercise session. [scoreDelta] is the net mastery

@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "1055550238892-nqclpjrsabqkrc84qih62fv5lg23h5um.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.clearningapp",
+            "certificate_hash": "aa966cc1d02f3e3c56a2b89826abc54b69a2e134"
+          }
+        },
+        {
           "client_id": "1055550238892-p08b7belee40q4bl5lm4ejeu1ljqijf0.apps.googleusercontent.com",
           "client_type": 3
         }

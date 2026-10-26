@@ -15,7 +15,12 @@ import 'shell.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final auth = ValueNotifier<bool?>(null);
-  ref.listen(authStateProvider, (_, next) => auth.value = next.value != null, fireImmediately: true);
+  // null while Firebase restores the session, so signing out (false) is a change.
+  ref.listen(
+    authStateProvider,
+    (_, next) => auth.value = next.isLoading ? null : next.value != null,
+    fireImmediately: true,
+  );
   ref.onDispose(auth.dispose);
 
   return GoRouter(

@@ -31,20 +31,25 @@ flutter test
 
 ## Firebase setup
 
-`lib/firebase_options.dart` currently only has the Android app, which reuses
-the app ID `com.example.clearningapp` registered for the original Kotlin app
-(so its SHA-1 and Google sign-in keep working). To add web, iOS and macOS:
+All platforms use the `senior-project-bec33` Firebase project; the
+configuration is in `lib/firebase_options.dart`.
+
+- **Android** reuses the app ID `com.example.clearningapp` registered for the
+  original Kotlin app, so its SHA-1 and Google sign-in keep working.
+- **iOS and macOS** share one Firebase iOS app (`com.cwkorn.cLearning`). The
+  Google client ID and URL scheme are already in each `Info.plist`.
+- **Web** signs in with a Google popup, falling back to a redirect if the
+  browser blocks popups. Add your hosting domain under Firebase console →
+  Authentication → Settings → Authorized domains before deploying.
+- **Windows** has its own web-type Firebase app, but Firebase has no Google
+  sign-in on Windows, so it cannot sign in yet.
+
+To regenerate the configuration after adding apps:
 
 ```bash
-npm install -g firebase-tools
-firebase login
 dart pub global activate flutterfire_cli
 flutterfire configure --project=senior-project-bec33
 ```
-
-On iOS and macOS, Google sign-in also needs the reversed client ID URL
-scheme from `GoogleService-Info.plist` added to `Info.plist`. Windows has no
-Google sign-in for Firebase, so the app runs there but cannot sign in yet.
 
 ## Data model
 
