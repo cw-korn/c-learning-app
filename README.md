@@ -1,9 +1,12 @@
 # C Learning
 
 A Duolingo-style app for learning the C programming language, built with
-Flutter for Android, iOS, web, macOS and Windows. It is a rebuild of the
-original Kotlin Android app ([cw-korn/cLearningApp](https://github.com/cw-korn/cLearningApp))
-and uses the same Firebase project and course content.
+Flutter for Android, iOS, web, macOS and Windows. It is a rebuild of my
+original Kotlin Android app and uses the same Firebase project and course content.
+
+![Three exercise screens: multiple choice, completing code, and fill in the blank](docs/preview.png)
+
+*The app's exercise screens, shown with sample questions.*
 
 ## Features
 
