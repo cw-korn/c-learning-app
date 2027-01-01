@@ -32,7 +32,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         await UserRepository(
           FirebaseFirestore.instance,
           user.uid,
-        ).onSignIn(email: user.email, displayName: user.displayName, photoUrl: user.photoURL);
+        ).onSignIn(displayName: user.displayName, photoUrl: user.photoURL);
       }
     } on SignInException catch (e) {
       _error = e.message;

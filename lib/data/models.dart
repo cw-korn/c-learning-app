@@ -257,7 +257,6 @@ class UserProfile {
   const UserProfile({
     required this.uid,
     required this.username,
-    this.email,
     this.photoUrl,
     this.level = 1,
     this.totalXp = 0,
@@ -268,7 +267,6 @@ class UserProfile {
 
   final String uid;
   final String username;
-  final String? email;
   final String? photoUrl;
   final int level;
   final int totalXp;
@@ -279,7 +277,6 @@ class UserProfile {
   factory UserProfile.fromFirestore(String uid, Map<String, dynamic> d) => UserProfile(
     uid: uid,
     username: d['username'] as String? ?? 'Learner',
-    email: d['email'] as String?,
     photoUrl: d['photoUrl'] as String?,
     level: (d['currentLevel'] as num?)?.toInt() ?? 1,
     totalXp: (d['totalXP'] as num?)?.toInt() ?? 0,

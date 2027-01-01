@@ -81,6 +81,8 @@ class _Header extends ConsumerWidget {
     final c = context.colors;
     final t = Theme.of(context).textTheme;
     final joined = profile.createdAt;
+    // Your own address, from sign-in. It is not stored in the database.
+    final email = ref.watch(authStateProvider).value?.email;
     return Row(
       children: [
         Avatar(url: profile.photoUrl, name: profile.username, radius: 40),
@@ -101,7 +103,7 @@ class _Header extends ConsumerWidget {
                   ),
                 ],
               ),
-              if (profile.email != null) Text(profile.email!, style: t.bodyMedium?.copyWith(color: c.muted)),
+              if (email != null) Text(email, style: t.bodyMedium?.copyWith(color: c.muted)),
               if (joined != null)
                 Text('Joined ${_month(joined.month)} ${joined.year}', style: t.bodySmall?.copyWith(color: c.muted)),
             ],

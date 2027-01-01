@@ -82,13 +82,12 @@ class UserRepository {
       });
 
   /// Creates or refreshes the profile after sign-in.
-  Future<void> onSignIn({String? email, String? displayName, String? photoUrl}) async {
+  Future<void> onSignIn({String? displayName, String? photoUrl}) async {
     final snap = await _userDoc.get();
     final now = DateTime.now();
     if (!snap.exists) {
       await _userDoc.set({
-        'username': _defaultUsername(email, displayName),
-        'email': email,
+        'username': _defaultUsername(displayName),
         'photoUrl': photoUrl,
         'currentLevel': 1,
         'totalXP': 0,
@@ -226,9 +225,9 @@ class UserRepository {
     'lastSignIn': Timestamp.fromDate(now),
   };
 
-  static String _defaultUsername(String? email, String? displayName) {
-    if (displayName != null && displayName.trim().isNotEmpty) return displayName.trim();
-    if (email != null && email.contains('@')) return email.split('@').first;
-    return 'learner';
+  /// Never built from the email address: usernames are shown on the leaderboard.
+  static String _defaultUsername(String? displayName) {
+    final name = displayName?.trim() ?? '';
+    return name.isEmpty || name.contains('@') ? 'learner' : name;
   }
 }

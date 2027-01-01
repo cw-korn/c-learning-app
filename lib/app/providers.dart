@@ -102,7 +102,7 @@ final streakTouchProvider = FutureProvider<void>((ref) async {
   final repo = ref.watch(userRepoProvider);
   final user = ref.read(authStateProvider).value;
   if (repo == null || user == null) return;
-  await repo.onSignIn(email: user.email, displayName: user.displayName, photoUrl: user.photoURL);
+  await repo.onSignIn(displayName: user.displayName, photoUrl: user.photoURL);
 });
 
 /// Light, dark or follow the system; remembered on this device.

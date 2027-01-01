@@ -66,6 +66,9 @@ flutterfire configure --project=senior-project-bec33
 | `users` | Profile, XP, level and streak |
 | `userProgress` | Current topic, exercise, mastery score and passed quizzes |
 
+Email addresses are not stored in the database, because signed-in users can read
+each other's profiles for the leaderboard.
+
 Progress is stored at `userProgress/{uid}`. The original app used a document
 named from a hash of the uid, which several users could share; the first time
 a learner opens this app, their old progress is copied over if that document
@@ -73,4 +76,6 @@ belongs to them.
 
 ## License
 
-[MIT](LICENSE). The bundled Nunito and JetBrains Mono fonts are under the [SIL Open Font License](assets/fonts/OFL.txt).
+[MIT](LICENSE) for the code. The cat pictures in [assets/cats](assets/cats/LICENSE.md)
+(`cat_level_*.png` and `cat_topic_*.png`) are not covered: all rights reserved, please
+do not reuse them elsewhere. The bundled Nunito and JetBrains Mono fonts are under the [SIL Open Font License](assets/fonts/OFL.txt).
