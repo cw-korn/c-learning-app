@@ -70,3 +70,7 @@ Progress is stored at `userProgress/{uid}`. The original app used a document
 named from a hash of the uid, which several users could share; the first time
 a learner opens this app, their old progress is copied over if that document
 belongs to them.
+
+## License
+
+[MIT](LICENSE). The bundled Nunito and JetBrains Mono fonts are under the [SIL Open Font License](assets/fonts/OFL.txt).
